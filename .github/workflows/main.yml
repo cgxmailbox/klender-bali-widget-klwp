@@ -3,8 +3,8 @@ name: Update Kalender Bali
 on:
   workflow_dispatch:
   schedule:
-    # Setiap hari sekitar 00:10 WITA
-    - cron: "10 16 * * *"
+    # Setiap jam, pada menit ke-17
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
@@ -29,6 +29,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Ambil Kalender Bali
+        env:
+          TZ: Asia/Makassar
         run: npm run update
 
       - name: Simpan hasil
